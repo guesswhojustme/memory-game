@@ -1,3 +1,31 @@
-.card-container{
+.game-container{
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.game-title{
+    font-size: 36px;
+    font-weight: normal;
+}
+
+.scores-container{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.scores-container > span {
+    font-size: 20px;
+}
+
+.card-container{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4,1fr);
+    width: 935px;
+    height: 665px;
 }

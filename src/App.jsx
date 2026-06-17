@@ -13,11 +13,16 @@ function App() {
   ]
 
   return (
-    <>
-     <div className="card-container">
-      {arrOfPokemon.map(item => <PokemonCard key={item} prop={item}/>)}
-     </div>
-    </>
+    <div className='game-container'>
+      <h1 className='game-title'>Memory Game</h1>
+      <div className='scores-container'>
+        <span className='best-score'>{`Best Score: ${0}`}</span>
+        <span className='current-score'>{`Score: ${0} / 12`}</span>
+      </div>
+      <div className="card-container">
+        {arrOfPokemon.map(item => <PokemonCard key={item} prop={item}/>)}
+      </div>
+    </div>
   )
 }
 
