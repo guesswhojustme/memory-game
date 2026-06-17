@@ -6,10 +6,17 @@ import './App.css'
 import { PokemonCard } from './components/Card.jsx';
 
 function App() {
+  const arrOfPokemon = 
+  ['klink', 'klang', 'nidoran-m', 'nidoran-f', 
+  'volbeat', 'illumise', 'remoraid', 'finneon',
+  'plusle', 'minun', 'tauros', 'bouffalant'
+  ]
 
   return (
     <>
-
+     <div className="card-container">
+      {arrOfPokemon.map(item => <PokemonCard key={item} prop={item}/>)}
+     </div>
     </>
   )
 }
