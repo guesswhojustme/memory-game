@@ -39,12 +39,25 @@ const arrOfPokemon = [
 ];
 
 function App() {
-  const [clicked2x, setClick] = useState(false); 
+  const [pokemonCount, setPokemonCount] = useState([
+    { name: "pikachu", count: 0 },
+    { name: "pichu", count: 0 },
+    { name: "plusle", count: 0 },
+    { name: "minun", count: 0 },
+    { name: "pachirisu", count: 0 },
+    { name: "emolga", count: 0 },
+    { name: "dedenne", count: 0 },
+    { name: "togedemaru", count: 0 },
+    { name: "raichu", count: 0 },
+    { name: "pawmi", count: 0 },
+    { name: "pawmo", count: 0 },
+    { name: "pawmot", count: 0 }
+  ])
   const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(0);
-  const [newGame, setNewGame] = useState(true);
+  const [freshGame, setFreshGame] = useState(true);
   const [count, setCount] = useState(0)
-  
+
   const cards = arrOfPokemon.map(item => <PokemonCard key={item} prop={item} handleChange={handleChange}/>);
 
   function randomized(){
@@ -58,20 +71,47 @@ function App() {
     return pokemonOrder;
   }
 
-
-  function handleChange(params){
-    console.log('handleChange function ran');
-    if(params === 1){
-      setScore(0);
-      setNewGame(false);  
-    }else{
-      setScore(score => score + 1);
-      setCount(count => count + 1);
-      if(newGame){
-        setBestScore(bestScore => bestScore + 1);
+  function handleChange(pokemon){
+    console.log(pokemon);
+    console.log(pokemonCount);
+    const newArr = [];
+    for(let i = 0; i < pokemonCount.length; i++){
+        if(pokemonCount[i].name === pokemon){
+          console.log(pokemonCount[i].name);
+          if(pokemonCount[i].count === 0){
+            pokemonCount[i].count = 1
+            setScore(score + 1);
+            if(freshGame){
+               setBestScore(bestScore + 1)
+            }
+          }else{
+            setScore(0);
+            setFreshGame(false);
+            break;
+          }
+        }
+        newArr.push(pokemonCount[i])
       }
+    setCount(count + 1);
+    if(newArr.length !== 12){
+        setPokemonCount([
+        { name: "pikachu", count: 0 },
+        { name: "pichu", count: 0 },
+        { name: "plusle", count: 0 },
+        { name: "minun", count: 0 },
+        { name: "pachirisu", count: 0 },
+        { name: "emolga", count: 0 },
+        { name: "dedenne", count: 0 },
+        { name: "togedemaru", count: 0 },
+        { name: "raichu", count: 0 },
+        { name: "pawmi", count: 0 },
+        { name: "pawmo", count: 0 },
+        { name: "pawmot", count: 0 }
+      ])
+    }else{
+      setPokemonCount(newArr)
     }
-  }
+    }
 
   function setBScore(){
     if(score > bestScore){
@@ -81,6 +121,7 @@ function App() {
       return bestScore;
     }
   }
+
   return (
     <div className='game-container'>
       <h1 className='game-title'>Memory Game</h1>
