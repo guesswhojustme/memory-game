@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './cardStyle.css'
 
 
-export function PokemonCard({prop}){
+export function PokemonCard({prop, handleChange}){
     const [pokemon, setPokemon] = useState('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png');
     const [pokemonName, setPokemonName] = useState('ditto');
     useEffect(() => {
@@ -18,7 +18,7 @@ export function PokemonCard({prop}){
     }, [prop])
 
     return (
-        <div className='pokemon-card'>
+        <div className='pokemon-card' onClick={() => handleChange(0)}>
             <img src={pokemon} alt="" />
             <span>{pokemonName}</span>
         </div>    
